@@ -1,0 +1,151 @@
+import type { Question } from '../types'
+
+type AlgorithmQuestion = Omit<Question, 'kind'>
+
+export const algorithmQuestions: readonly AlgorithmQuestion[] = [
+  {
+    question: 'Two Sum with a hash map of value to index, in one pass. Time complexity?',
+    choices: ['O(n)', 'O(n log n)', 'O(n^2)', 'O(1)'],
+    answerIndex: 0,
+    explanation: 'Each element is looked up and inserted once; hash map operations are O(1) on average.',
+  },
+  {
+    question: 'What is the time complexity of this function?',
+    code: 'def fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)',
+    language: 'python',
+    choices: ['O(n)', 'O(n^2)', 'O(2^n)', 'O(log n)'],
+    answerIndex: 2,
+    explanation: 'Each call branches twice with no memoisation, so the call tree grows exponentially (about 1.6^n).',
+  },
+  {
+    question: 'Detect a cycle in a singly linked list using O(1) extra space. Which technique?',
+    choices: ['Hash set of visited nodes', "Floyd's tortoise and hare", 'Sort the nodes', 'Recursion with a depth counter'],
+    answerIndex: 1,
+    explanation: 'A slow and a fast pointer meet inside the cycle if there is one; a hash set would cost O(n) space.',
+  },
+  {
+    question: 'Which data structure checks whether "([]{})" has balanced brackets most directly?',
+    choices: ['Queue', 'Stack', 'Min-heap', 'Trie'],
+    answerIndex: 1,
+    explanation: 'Push each opener and pop on each closer; the closer must match the most recent unmatched opener.',
+  },
+  {
+    question: 'Longest substring without repeating characters in "abcabcbb". Its length?',
+    choices: ['2', '3', '4', '8'],
+    answerIndex: 1,
+    explanation: '"abc" is the longest window with distinct characters; a sliding window finds it in O(n).',
+  },
+  {
+    question: "Kadane's algorithm on [-2, 1, -3, 4, -1, 2, 1, -5, 4]. Maximum subarray sum?",
+    choices: ['4', '5', '6', '7'],
+    answerIndex: 2,
+    explanation: 'The subarray [4, -1, 2, 1] sums to 6.',
+  },
+  {
+    question: 'In an unweighted graph, breadth-first search from s finds...',
+    choices: [
+      'a minimum spanning tree',
+      'the shortest path in number of edges to every reachable node',
+      'a topological order',
+      'all simple paths',
+    ],
+    answerIndex: 1,
+    explanation: 'BFS visits nodes in order of distance in edges, so the first visit is along a shortest path.',
+  },
+  {
+    question: 'Find the k largest of n numbers with a min-heap of size k. Time complexity?',
+    choices: ['O(n)', 'O(n log k)', 'O(k log n)', 'O(n log n)'],
+    answerIndex: 1,
+    explanation: 'Each of n elements costs at most one push or pop on a heap of size k.',
+  },
+  {
+    question: 'Merge overlapping intervals in [[1,3],[2,6],[8,10],[15,18]]. How many intervals remain?',
+    choices: ['2', '3', '4', '1'],
+    answerIndex: 1,
+    explanation: '[1,3] and [2,6] merge into [1,6]; [8,10] and [15,18] stay apart.',
+  },
+  {
+    question: 'What does this print?',
+    code: 'grid = [[0] * 2] * 2\ngrid[0][0] = 1\nprint(grid)',
+    language: 'python',
+    choices: ['[[1, 0], [0, 0]]', '[[1, 0], [1, 0]]', '[[1, 1], [0, 0]]', 'TypeError'],
+    answerIndex: 1,
+    explanation: 'The outer * 2 repeats a reference to the same inner list, so both rows change.',
+  },
+  {
+    question: "Dijkstra's algorithm can give wrong answers when the graph has...",
+    choices: ['cycles', 'negative edge weights', 'more edges than nodes', 'undirected edges'],
+    answerIndex: 1,
+    explanation: 'It finalises a node when first popped, assuming no later path can be cheaper; a negative edge breaks that.',
+  },
+  {
+    question: 'Climbing stairs: n = 5 steps, taking 1 or 2 at a time. How many distinct ways?',
+    choices: ['5', '8', '10', '13'],
+    answerIndex: 1,
+    explanation: 'ways(n) = ways(n-1) + ways(n-2): 1, 2, 3, 5, 8.',
+  },
+  {
+    question: 'Reverse a singly linked list iteratively. Extra space?',
+    choices: ['O(1)', 'O(log n)', 'O(n)', 'O(n^2)'],
+    answerIndex: 0,
+    explanation: 'Three pointers (prev, current, next) are enough; the recursive version uses O(n) stack.',
+  },
+  {
+    question: 'Product of array except self, without division, in O(n). The idea?',
+    choices: ['Sort first', 'Prefix products times suffix products', 'Divide and conquer', 'A max-heap'],
+    answerIndex: 1,
+    explanation: 'answer[i] = product of everything left of i times product of everything right of i.',
+  },
+  {
+    question: 'A topological sort exists exactly when the directed graph...',
+    choices: ['is connected', 'has no cycles', 'is a tree', 'has a node with no out-edges'],
+    answerIndex: 1,
+    explanation: 'Any cycle makes a consistent order impossible; every DAG has at least one.',
+  },
+  {
+    question: 'What does this evaluate to?',
+    code: '[1, 2, 3].reduce((total, n) => total + n, 10)',
+    language: 'javascript',
+    choices: ['6', '16', '"10123"', '10'],
+    answerIndex: 1,
+    explanation: 'The accumulator starts at 10 and adds 1, 2 and 3.',
+  },
+  {
+    question: 'How many 1 bits does the number 11 have?',
+    choices: ['2', '3', '4', '1'],
+    answerIndex: 1,
+    explanation: '11 is 1011 in binary. n & (n - 1) clears the lowest set bit, so loop until zero.',
+  },
+  {
+    question: 'Quicksort with the first element as pivot, on already-sorted input. Time complexity?',
+    choices: ['O(n)', 'O(n log n)', 'O(n^2)', 'O(log n)'],
+    answerIndex: 2,
+    explanation: 'Every partition splits off one element, giving n levels of O(n) work. Random pivots avoid it.',
+  },
+  {
+    question: 'What does this print?',
+    code: 'def add(item, items=[]):\n    items.append(item)\n    return items\n\nadd(1)\nprint(add(2))',
+    language: 'python',
+    choices: ['[2]', '[1, 2]', '[2, 1]', 'None'],
+    answerIndex: 1,
+    explanation: 'The default list is created once, at definition time, and shared across calls.',
+  },
+  {
+    question: 'Binary search over a sorted array of 1,000,000 items. Most comparisons needed?',
+    choices: ['About 20', 'About 100', 'About 1,000', 'About 500,000'],
+    answerIndex: 0,
+    explanation: '2^20 is about 1,048,576, so around 20 halvings reach one element.',
+  },
+  {
+    question: 'Which structure gives O(L) lookup of words by prefix, L the prefix length?',
+    choices: ['Hash map of words', 'Trie', 'Sorted linked list', 'Bloom filter'],
+    answerIndex: 1,
+    explanation: 'A trie walks one node per character, independent of how many words are stored.',
+  },
+  {
+    question: 'Course Schedule: can you finish every course given prerequisite pairs? The core check?',
+    choices: ['Shortest path', 'Cycle detection in a directed graph', 'Minimum spanning tree', 'Bipartite check'],
+    answerIndex: 1,
+    explanation: "Courses are nodes, prerequisites edges; a cycle means no valid order (Kahn's algorithm or DFS colours).",
+  },
+]

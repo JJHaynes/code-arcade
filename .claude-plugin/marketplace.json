@@ -1,0 +1,5 @@
+{
+  "name": "code-arcade",
+  "owner": { "name": "JJHaynes" },
+  "plugins": [{ "name": "code-arcade", "source": "./" }]
+}

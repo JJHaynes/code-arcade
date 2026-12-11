@@ -1,0 +1,31 @@
+{
+  "name": "code-arcade",
+  "version": "0.1.0",
+  "description": "A retro quiz pane that pops up while a long auto-mode turn runs: questions on your codebase and algorithm puzzles, with XP and ranks.",
+  "author": {
+    "name": "JJHaynes"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/JJHaynes/code-arcade",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "delaySeconds": {
+      "type": "number",
+      "title": "Seconds before the arcade opens",
+      "description": "How long a turn must run before the quiz pane pops up.",
+      "default": 45
+    },
+    "onlyInAutoMode": {
+      "type": "boolean",
+      "title": "Only in auto mode",
+      "description": "Pop up only when the session's permission mode is auto.",
+      "default": true
+    },
+    "questionModel": {
+      "type": "string",
+      "title": "Model that writes codebase questions",
+      "description": "A model alias or id; a small model keeps the cost low.",
+      "default": "haiku"
+    }
+  }
+}
