@@ -59,12 +59,13 @@ const codebaseQuestionSchema = {
   type: 'object',
   properties: {
     question: { type: 'string' },
-    choices: { type: 'array', items: { type: 'string' }, minItems: 4, maxItems: 4 },
-    answerIndex: { type: 'integer', minimum: 0, maximum: 3 },
+    choices: { type: 'array', items: { type: 'string' } },
+    answerIndex: { type: 'integer' },
     explanation: { type: 'string' },
     evidence: { type: 'string' },
   },
   required: ['question', 'choices', 'answerIndex', 'explanation', 'evidence'],
+  additionalProperties: false,
 }
 
 function promptForCodebaseQuestion(path: string, startLine: number, excerpt: string): string {
@@ -96,15 +97,20 @@ async function codebaseQuestion($: Engine, model: string): Promise<Question> {
   const startIndex = Math.floor(Math.random() * Math.max(1, lines.length - excerptLineCount))
   const excerpt = lines.slice(startIndex, startIndex + excerptLineCount).join('\n')
 
-  const reply = await $.model.complete({
+  const request = {
     model,
     prompt: promptForCodebaseQuestion(path, startIndex + 1, excerpt),
-    schema: codebaseQuestionSchema,
     maxTokens: 1200,
     timeoutMs: 60_000,
-  })
+  }
+  let reply = await $.model.complete({ ...request, schema: codebaseQuestionSchema })
+  // A model or account without structured outputs answers 400; the prompt alone still asks for JSON.
+  if (!reply.isAnswered && reply.reason === 'api-error' && reply.status === 400) {
+    reply = await $.model.complete(request)
+  }
   if (!reply.isAnswered) {
-    throw new Error(`The question writer gave no answer (${reply.reason}).`)
+    const detail = reply.reason === 'api-error' ? ` ${reply.status ?? 'no status'}: ${String(reply.error)}` : ''
+    throw new Error(`The question writer (${model}) gave no answer: ${reply.reason}${detail}. Press NEXT for a puzzle.`)
   }
 
   const parsed = JSON.parse(reply.text.replace(/^```(json)?\s*|\s*```$/g, '')) as {
@@ -114,10 +120,14 @@ async function codebaseQuestion($: Engine, model: string): Promise<Question> {
     explanation: string
     evidence: string
   }
+  const hasFourChoices = Array.isArray(parsed.choices) && parsed.choices.length === 4
+  if (!hasFourChoices || parsed.answerIndex < 0 || parsed.answerIndex > 3) {
+    throw new Error('The question writer sent a malformed question. Press NEXT for a puzzle.')
+  }
   return withChoicesShuffled({
     kind: 'codebase',
     question: parsed.question,
-    choices: parsed.choices.slice(0, 4),
+    choices: parsed.choices,
     answerIndex: parsed.answerIndex,
     explanation: parsed.explanation,
     code: parsed.evidence,

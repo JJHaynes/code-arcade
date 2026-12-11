@@ -1,6 +1,6 @@
 {
   "name": "code-arcade",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A retro quiz pane that pops up while a long auto-mode turn runs: questions on your codebase and algorithm puzzles, with XP and ranks.",
   "author": {
     "name": "JJHaynes"
